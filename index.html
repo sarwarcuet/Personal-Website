@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Md Sarwar Uddin Chowdhury | Personal Website</title>
+  <style>
+    :root {
+      --bg: #f7f9fc;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #0f4c81;
+      --accent-light: #eaf2fb;
+      --border: #dbe4ee;
+      --shadow: 0 10px 30px rgba(15, 76, 129, 0.08);
+      --max-width: 1100px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: min(92%, var(--max-width));
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f4c81, #16324f);
+      color: white;
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 0;
+    }
+
+    .brand {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: white;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: white;
+      font-size: 0.95rem;
+      opacity: 0.95;
+    }
+
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+      background: linear-gradient(180deg, #f2f7fc 0%, #f7f9fc 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.6rem;
+      font-size: 2.3rem;
+      line-height: 1.2;
+    }
+
+    .hero .subtitle {
+      font-size: 1.1rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero p {
+      margin: 0 0 1.1rem;
+      color: #334155;
+      max-width: 700px;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #d7e7f7, #edf4fb);
+      border: 1px dashed #9fb9d3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #345a7f;
+      padding: 1rem;
+      font-weight: 700;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1.2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.1rem;
+      border-radius: 10px;
+      font-weight: 700;
+      border: 1px solid var(--accent);
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #0b3b64;
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--accent);
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent-light);
+      text-decoration: none;
+    }
+
+    section {
+      padding: 3.4rem 0;
+    }
+
+    .section-title {
+      margin: 0 0 1rem;
+      font-size: 1.8rem;
+      color: #102a43;
+    }
+
+    .section-lead {
+      margin: 0 0 1.6rem;
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 0.55rem;
+      font-size: 1.08rem;
+      color: #123456;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1rem;
+    }
+
+    .tag {
+      background: var(--accent-light);
+      color: var(--accent);
+      padding: 0.38rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.4rem;
+    }
+
+    .publication {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .publication:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .publication-title {
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .publication-meta {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .teaching-list,
+    .contact-list {
+      padding-left: 1.1rem;
+      margin: 0.6rem 0 0;
+    }
+
+    .cv-box {
+      text-align: center;
+      padding: 2rem;
+      border: 2px dashed #adc4db;
+      border-radius: 16px;
+      background: #fbfdff;
+    }
+
+    footer {
+      padding: 2rem 0 3rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .note {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 0.8rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .two-col,
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 3.2rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+
+      .section-title {
+        font-size: 1.55rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">Md Sarwar Uddin Chowdhury</div>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#cv">CV</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="subtitle">PhD Candidate (ABD) | Electrical and Computer Engineering</div>
+        <h1>Optical Wireless Communication, FSO, VLC, and System Optimization</h1>
+        <p>
+          I am a PhD Candidate in Electrical and Computer Engineering at the University of Central Florida.
+          My research focuses on free-space optical communication, visible light communication, communication system optimization,
+          and hardware-aware modeling for mobile and IoT platforms.
+        </p>
+        <p>
+          This website highlights my research, publications, teaching experience, and academic background.
+        </p>
+        <div class="button-row">
+          <a class="btn btn-primary" href="#research">View Research</a>
+          <a class="btn btn-secondary" href="#cv">Download CV</a>
+          <a class="btn btn-secondary" href="#contact">Contact Me</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="photo-placeholder">
+          Replace this box with your professional photo<br />
+          or a research image
+        </div>
+        <p class="note">
+          Tip: save your photo as <strong>profile.jpg</strong> in the same folder and replace this placeholder with an image tag.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About</h2>
+      <p class="section-lead">
+        I work at the intersection of communication theory, optimization, and practical system design.
+        My current work explores multi-element optical wireless transmitter and receiver architectures,
+        with applications in UAV-based free-space optical systems and dense indoor visible light communication networks.
+      </p>
+      <div class="two-col">
+        <div class="card">
+          <h3>Short Biography</h3>
+          <p>
+            I am pursuing my PhD in Electrical and Computer Engineering at the University of Central Florida.
+            My research interests include optical wireless communication, free-space optical systems, visible light communication,
+            wireless system modeling, optimization, clustering, and resource allocation.
+          </p>
+          <p>
+            I also have extensive teaching experience in electrical engineering and computer engineering related courses,
+            and I enjoy connecting theory with real-world engineering applications.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Research Interests</h3>
+          <div class="tag-list">
+            <span class="tag">Free-Space Optical Communication</span>
+            <span class="tag">Visible Light Communication</span>
+            <span class="tag">Wireless Systems</span>
+            <span class="tag">Optimization</span>
+            <span class="tag">IoT Networks</span>
+            <span class="tag">UAV Communications</span>
+            <span class="tag">Resource Allocation</span>
+            <span class="tag">System Modeling</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="container">
+      <h2 class="section-title">Research</h2>
+      <p class="section-lead">
+        Below are some representative directions from my research portfolio. Replace or refine these summaries to match your final application materials.
+      </p>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Free-Space Optical Communication</h3>
+          <p>
+            Modeling and optimization of FSO links for mobile platforms, including atmospheric attenuation,
+            beam propagation, pointing error, vibration effects, and transceiver layout design.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Visible Light Communication</h3>
+          <p>
+            Optimization of LED power allocation, LED clustering, user clustering, and communication fairness
+            under strict illumination and uniformity constraints in indoor IoT environments.
+          </p>
+        </div>
+        <div class="card">
+          <h3>System-Level Optimization</h3>
+          <p>
+            Development of mathematical and algorithmic frameworks for clustering, association, and resource allocation,
+            with emphasis on scalable and hardware-aware wireless system design.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <div class="container">
+      <h2 class="section-title">Selected Publications</h2>
+      <p class="section-lead">
+        Add your final publication list here. You can also include DOI, PDF, slides, code, or poster links.
+      </p>
+      <div class="card">
+        <div class="publication">
+          <div class="publication-title">Optimum Tiling of Free-Space Optical Transceivers for In-Band Full-Duplex Communication</div>
+          <div class="publication-meta">IEEE Transactions on Communications, 2025</div>
+          <div>
+            <a href="#">Paper</a> · <a href="#">DOI</a>
+          </div>
+        </div>
+        <div class="publication">
+          <div class="publication-title">In-Band Full-Duplex Free-Space Optical Transceiver Design for Flying Platforms</div>
+          <div class="publication-meta">IEEE MILCOM, 2023</div>
+          <div>
+            <a href="#">Paper</a> · <a href="#">Conference</a>
+          </div>
+        </div>
+        <div class="publication">
+          <div class="publication-title">Optimized Clustering of LEDs and IoT Devices in VLC Networks with Uniformity Constraints</div>
+          <div class="publication-meta">Under revision</div>
+          <div>
+            <a href="#">Preprint</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="teaching">
+    <div class="container">
+      <h2 class="section-title">Teaching</h2>
+      <div class="two-col">
+        <div class="card">
+          <h3>Teaching Experience</h3>
+          <ul class="teaching-list">
+            <li>Graduate Teaching Assistant, University of Central Florida</li>
+            <li>Assistant Professor and Lecturer roles in Electrical and Electronic Engineering</li>
+            <li>Experience teaching students from diverse backgrounds and academic preparation levels</li>
+            <li>Hands-on support in laboratory, problem solving, and engineering instruction</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Possible Courses</h3>
+          <ul class="teaching-list">
+            <li>Circuits</li>
+            <li>Electronics</li>
+            <li>Communication Systems</li>
+            <li>Digital Communications</li>
+            <li>Signals and Systems</li>
+            <li>Wireless Communications</li>
+            <li>Optimization for Engineers</li>
+            <li>Introductory Machine Learning for Engineers</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cv">
+    <div class="container">
+      <h2 class="section-title">Curriculum Vitae</h2>
+      <div class="card cv-box">
+        <p><strong>Add your CV PDF here.</strong></p>
+        <p>
+          Save your file as <strong>CV.pdf</strong> in the same GitHub Pages folder and link it below.
+        </p>
+        <p>
+          <a class="btn btn-primary" href="CV.pdf" target="_blank">Download CV</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact</h2>
+      <div class="card">
+        <p>
+          Feel free to reach out regarding research collaborations, teaching opportunities, or academic positions.
+        </p>
+        <ul class="contact-list">
+          <li>Email: <a href="mailto:mdsarwaruddin.chowdhury@ucf.edu">mdsarwaruddin.chowdhury@ucf.edu</a></li>
+          <li>Google Scholar: <a href="#">Add your Google Scholar link</a></li>
+          <li>LinkedIn: <a href="#">Add your LinkedIn link</a></li>
+          <li>GitHub: <a href="#">Add your GitHub link</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © 2026 Md Sarwar Uddin Chowdhury. Built for GitHub Pages.
+    </div>
+  </footer>
+</body>
+</html>
